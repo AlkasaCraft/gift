@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkasa Craft - Welcome</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300..800&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdfaf6;
+        }
+        .font-serif-aesthetic {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-cursive {
+            font-family: 'Sacramento', cursive;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center px-4 py-8 relative overflow-hidden selection:bg-[#8c1c24]/10 selection:text-[#8c1c24]">
+    
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#8c1c24]/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#8c1c24]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <header class="text-center mt-4">
+        <h2 class="font-cursive text-4xl text-[#8c1c24] tracking-wide font-medium">Alkasa Craft</h2>
+        <div class="h-[1px] w-12 bg-[#8c1c24]/30 mx-auto mt-1"></div>
+    </header>
+
+    <main class="max-w-md w-full text-center my-auto py-12 space-y-8 z-10">
+        <div class="relative inline-block">
+            <div class="p-4 md:p-5 bg-white rounded-[2rem] shadow-[0_15px_35px_rgba(140,28,36,0.08)] animate-bounce duration-1000 flex items-center justify-center">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVQNxyPVBucACQ2qJ-xrDWISZG2QxHwUQZKRXs5mlvEQ&s=10" 
+             alt="Alkasa Craft Logo" 
+             class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-2xl">
+        </div>
+            <span class="absolute -bottom-2 -right-2 text-2xl"></span>
+        </div>
+
+        <div class="space-y-3">
+            <h1 class="font-serif-aesthetic text-3xl md:text-4xl font-extrabold text-[#8c1c24] leading-tight">
+                Halo, Sahabat Alkasa
+            </h1>
+            <p class="text-xs md:text-sm text-gray-500 max-w-sm mx-auto leading-relaxed px-2 font-medium">
+                Sebelum masuk ke <span class="text-[#8c1c24] font-bold">Alkasa Digital Gift Box</span> , yuk klaim isi data diri terlebih dahulu agar aku semakin dekat dengan kalian
+            </p>
+        </div>
+
+        <div class="space-y-3 pt-4 px-4">
+            <button onclick="openClaimModal()" 
+                    class="w-full py-4 bg-[#8c1c24] hover:bg-[#72141a] active:scale-[0.99] text-white rounded-2xl font-bold text-sm tracking-widest uppercase transition-all shadow-[0_8px_25px_rgba(140,28,36,0.25)] flex items-center justify-center gap-2">
+                <span>🎁</span> Ambil Gift Box Gratis
+            </button>
+            
+            <a href="https://shopee.co.id/alkasacraft" 
+               class="block w-full py-4 bg-white hover:bg-gray-50 active:scale-[0.99] text-gray-600 border border-gray-200 rounded-2xl font-bold text-xs tracking-widest uppercase transition-all shadow-sm">
+                Cek Toko Shopee Aku
+            </a>
+            <a href="https://vt.tiktok.com/ZSXLua5JT/?page=Mall" 
+               class="block w-full py-4 bg-white hover:bg-gray-50 active:scale-[0.99] text-gray-600 border border-gray-200 rounded-2xl font-bold text-xs tracking-widest uppercase transition-all shadow-sm">
+                Cek Toko Tiktok Shop Aku
+            </a>
+        </div>
+    </main>
+
+    <footer class="text-center text-[11px] text-gray-400 font-medium tracking-wide">
+        &copy; 2026 Alkasa Craft. Homemade With Love.
+    </footer>
+
+    <div id="claim-modal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 hidden">
+        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"></div>
+        
+        <div class="relative transform overflow-hidden rounded-[32px] bg-white p-8 md:p-10 text-left shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all max-w-lg w-full border-[6px] border-[#8c1c24]">
+            
+            <button onclick="closeClaimModal()" class="absolute top-5 right-6 text-gray-400 hover:text-[#8c1c24] text-2xl transition-colors font-bold select-none focus:outline-none">
+                ✕
+            </button>
+            
+            <div class="text-center space-y-3 mb-8">
+                <div class="text-5xl inline-block drop-shadow-sm animate-pulse">🎁</div>
+                <h3 class="font-serif-aesthetic text-3xl font-bold text-[#8c1c24] leading-snug px-4">
+                    Klaim Bonus Alkasa Digital Gift Box
+                </h3>
+                <p class="text-[13px] text-gray-500 max-w-sm mx-auto leading-relaxed font-medium">
+                    Masukkan email Anda untuk menerima akses instan seluruh link download Planner, Caption, Story Background, dan E-Book Couple gratis.
+                </p>
+            </div>
+            
+            <form id="bonus-form" onsubmit="handleClaimSubmit(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 pl-1">Nama Lengkap</label>
+                    <input type="text" name="nama" required placeholder="Contoh: Alkasa" 
+                           class="w-full px-5 py-3.5 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8c1c24]/30 focus:border-[#8c1c24] text-sm text-gray-700 bg-slate-50/30 font-medium placeholder-gray-400/80 transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 pl-1">Alamat Email Aktif</label>
+                    <input type="email" name="email" required placeholder="alkasa@example.com" 
+                           class="w-full px-5 py-3.5 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8c1c24]/30 focus:border-[#8c1c24] text-sm text-gray-700 bg-slate-50/30 font-medium placeholder-gray-400/80 transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 pl-1">ID Instagram (Opsional)</label>
+                    <div class="relative">
+                        <span class="absolute left-5 top-[15px] text-sm text-gray-400/80 font-medium select-none">@</span>
+                        <input type="text" name="instagram" placeholder="alkasa.craft" 
+                               class="w-full pl-10 pr-5 py-3.5 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8c1c24]/30 focus:border-[#8c1c24] text-sm text-gray-700 bg-slate-50/30 font-medium placeholder-gray-400/80 transition-all">
+                    </div>
+                </div>
+                
+                <label class="flex items-start gap-3 pt-2 cursor-pointer select-none">
+                    <input type="checkbox" required class="mt-1 h-4 w-4 rounded border-gray-300 text-[#8c1c24] focus:ring-[#8c1c24] accent-[#8c1c24]">
+                    <span class="text-[11px] text-gray-400 leading-normal font-medium">
+                        Saya bersedia mendapatkan info promo & update mingguan produk estetik orisinal dari Alkasa Craft.
+                    </span>
+                </label>
+                
+                <div class="pt-3">
+                    <button type="submit" id="submit-btn" 
+                            class="w-full py-4 bg-[#8c1c24] hover:bg-[#72141a] active:scale-[0.99] text-white rounded-2xl font-bold text-sm tracking-widest uppercase transition-all shadow-[0_6px_20px_rgba(140,28,36,0.3)]">
+                        Dapatkan Paket Instan
+                    </button>
+                </div>
+            </form>
+            
+            <div id="modal-success-state" class="hidden absolute inset-0 bg-white rounded-[26px] p-8 flex flex-col justify-center items-center text-center space-y-5 z-10 transition-all duration-300">
+                <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center text-4xl shadow-sm animate-bounce">
+                    🎉
+                </div>
+                <h4 class="font-serif-aesthetic text-2xl font-bold text-[#8c1c24]">Klaim Sukses!</h4>
+                <p class="text-xs text-gray-500 max-w-xs leading-relaxed font-medium">
+                    Tautan unduhan spesial digital gift box telah dikirim ke email Anda. Silakan periksa kotak masuk atau folder promosi.
+                </p>
+                <a href="https://alkasacraft.github.io/ClaimBonus/" 
+                   class="inline-block px-8 py-3 bg-[#8c1c24] hover:bg-[#72141a] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors no-underline shadow-md">
+                    Klaim Disini Ya Guys
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOhHdwLym_i2bRlEpszTKYp_lB9QkfeZWGOuKD8rtVNiMmE4HonpWte_AZDUZj8R4/exec";
+
+        // Fungsi Buka Modal
+        function openClaimModal() {
+            const modal = document.getElementById('claim-modal');
+            modal.classList.remove('hidden');
+            document.getElementById('modal-success-state').classList.add('hidden');
+            document.getElementById('bonus-form').reset();
+        }
+
+        // Fungsi Tutup Modal
+        function closeClaimModal() {
+            document.getElementById('claim-modal').classList.add('hidden');
+        }
+
+        // Proses Submit Form
+        function handleClaimSubmit(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('bonus-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const successState = document.getElementById('modal-success-state');
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Memproses...";
+                submitBtn.style.opacity = "0.7";
+            }
+
+            const formData = new FormData(form);
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                // Munculkan panel sukses di dalam modal
+                successState.classList.remove('hidden');
+                form.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kendala jaringan. Silakan coba lagi.');
+            })
+            .finally(() => {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Dapatkan Paket Instan";
+                    submitBtn.style.opacity = "1";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
